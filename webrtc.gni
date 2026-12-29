@@ -172,12 +172,9 @@ declare_args() {
   # Use system OpenH264
   rtc_system_openh264 = false
 
-  # Enable to use H265
-  if (build_with_chromium) {
-    rtc_use_h265 = enable_hevc_parser_and_hw_decoder
-  } else {
-    rtc_use_h265 = true
-  }
+  # Enable H.265/HEVC unconditionally for the forked mobile WebRTC-SDK
+  # (Android MediaCodec hardware codecs and Apple VideoToolbox).
+  rtc_use_h265 = true
 
   # Enable this flag to make webrtc::Mutex be implemented by absl::Mutex.
   rtc_use_absl_mutex = false
